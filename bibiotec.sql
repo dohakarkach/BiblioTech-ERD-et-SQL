@@ -1,7 +1,7 @@
 
-CREATE DATABASE IF NOT EXISTS bibliotheque;
+CREATE DATABASE IF NOT EXISTS bibliothec;
 
-USE  bibliotheque;
+USE  bibliothec;
 
 
 CREATE TABLE IF NOT EXISTS Adherents  (
@@ -72,7 +72,7 @@ SELECT * FROM Adherents ;
 CREATE TABLE IF NOT EXISTS pret (
     id INT PRIMARY KEY AUTO_INCREMENT,
     dateRetourPrevu DATE NOT NULL ,
-    dateRetourEffective DATE NOT NULL,
+    dateRetourEffective DATE NULL,
     Ouvrage_id INT,
     Adherents_id INT,
     CONSTRAINT FK_ouvrage_id foreign key (Ouvrage_id) REFERENCES Ouvrage (id) ON DELETE RESTRICT,
@@ -80,21 +80,21 @@ CREATE TABLE IF NOT EXISTS pret (
 );
 INSERT INTO pret(dateRetourPrevu,dateRetourEffective, Ouvrage_id , Adherents_id)
 VALUES
-( '2026-01-10', '2026-01-09', 1, 1),
-('2026-01-12', '2026-01-12', 2, 2),
-('2026-01-15', '2026-01-14', 3, 3),
-('2026-01-18', '2026-01-18', 4, 4),
-('2026-01-20', '2026-01-19', 5, 5),
-('2026-01-22', '2026-01-22', 6, 6),
-('2026-01-25', '2026-01-24', 7, 7),
-('2026-01-28', '2026-01-28', 8, 8),
-('2026-02-01', '2026-01-31', 9, 9),
-('2026-02-05', '2026-02-05', 10, 10),
-('2026-02-08', '2026-02-07', 11, 11),
-('2026-02-10', '2026-02-10', 12, 12),
-('2026-02-15', '2026-02-14', 13, 13),
-('2026-02-18', '2026-02-18', 14, 14),
-('2026-02-20', '2026-02-19', 15, 15);
+('2012-10-24', '2012-10-23', 1, 1),
+('2012-12-15', '2012-12-20', 2, 2),
+('2020-12-15', '2020-12-15', 3, 3),
+('2019-02-25', '2019-02-27', 4, 4),
+('2007-05-15', '2007-05-12', 5, 5),
+('2001-12-25', '2001-12-25', 6, 6),
+('2023-09-17', '2023-09-22', 7, 7),
+('2020-10-15', '2020-10-15', 8, 8),
+('2006-12-15', '2006-12-20', 9, 9),
+('2021-03-29', '2021-03-28', 10, 10),
+('2022-06-03', '2022-06-08', 11, 11),
+('2020-08-24', '2020-08-24', 12, 12),
+('2023-01-26', '2023-01-25', 13, 13),
+('2024-07-09', '2024-07-09', 14, 14),
+('2025-02-28', '2025-03-05', 15, 15);
 
 SELECT * FROM pret ;
 
